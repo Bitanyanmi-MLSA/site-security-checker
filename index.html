@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="A safe, browser-based review of HTTPS and observable website security headers.">
+    <title>Site Signal — Website Security Check</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Site Signal home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>site<span class="brand-accent">signal</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Safe, read-only check</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">A clearer view of web security</p>
+        <h1>Check a site's<br><span>security signals.</span></h1>
+        <p class="intro-copy">Review HTTPS and common browser security headers. No login, scans, payloads, or changes to the site.</p>
+      </section>
+
+      <section class="checker-card" aria-labelledby="check-heading">
+        <div class="card-heading">
+          <div class="step-badge">01</div>
+          <div>
+            <h2 id="check-heading">Enter a website</h2>
+            <p>Only check sites you own or have permission to assess.</p>
+          </div>
+        </div>
+        <form id="url-form">
+          <label for="site-url">Website URL</label>
+          <div class="url-row">
+            <span class="url-prefix" aria-hidden="true">↗</span>
+            <input id="site-url" name="url" type="url" inputmode="url" placeholder="https://example.com" autocomplete="url" required>
+            <button id="check-button" type="submit"><span>Check site</span><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-hint">One HTTPS HEAD request (headers only). Redirects are not followed.</p>
+        </form>
+
+        <div id="progress" class="progress" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Reading the site's public response…</span>
+        </div>
+        <div id="error" class="notice notice-error" role="alert" hidden></div>
+        <section id="results" class="results" aria-live="polite" hidden></section>
+
+        <details class="manual-entry">
+          <summary>Can't inspect this site from the browser?</summary>
+          <p>Browsers hide most headers from other websites unless the target explicitly exposes them. Paste response headers you are authorized to review; unprovided headers will be marked unknown.</p>
+          <label for="header-input">Response headers (one per line, such as <code>Content-Security-Policy: default-src 'self'</code>)</label>
+          <textarea id="header-input" rows="7" placeholder="Strict-Transport-Security: max-age=31536000; includeSubDomains&#10;Content-Security-Policy: default-src 'self'"></textarea>
+          <button id="manual-button" class="secondary-button" type="button">Review pasted headers</button>
+        </details>
+      </section>
+
+      <section class="signals" aria-label="What this check reviews">
+        <div class="signal-card">
+          <span class="signal-icon signal-icon-blue" aria-hidden="true">01</span>
+          <div><h3>HTTPS transport</h3><p>Checks whether the submitted URL uses encrypted HTTPS and whether the browser can connect.</p></div>
+        </div>
+        <div class="signal-card">
+          <span class="signal-icon signal-icon-green" aria-hidden="true">02</span>
+          <div><h3>Response headers</h3><p>Looks for common protections against content injection, framing, and unsafe browser behavior.</p></div>
+        </div>
+        <div class="signal-card">
+          <span class="signal-icon signal-icon-amber" aria-hidden="true">03</span>
+          <div><h3>Honest results</h3><p>Separates missing protections from headers the browser cannot observe. This is not a vulnerability scan.</p></div>
+        </div>
+      </section>
+
+      <aside class="disclaimer">
+        <span class="disclaimer-icon" aria-hidden="true">i</span>
+        <p><strong>Important:</strong> A browser-only check cannot determine whether a site is “secure overall” or detect application vulnerabilities. Findings are a limited configuration snapshot, not a penetration test or guarantee.</p>
+      </aside>
+    </main>
+
+    <footer><span>Site Signal</span><span>Built for learning and defensive checks</span></footer>
+  </body>
+</html>
